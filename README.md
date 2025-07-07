@@ -95,16 +95,37 @@
 
 | Projeto | Descrição | Distribuições Suportadas | 
 |---------|-----------|--------------------------|
+| [![Passbolt](https://img.shields.io/badge/Passbolt_Setup_Manager-d40101?style=for-the-badge&logo=passbolt&logoColor=white)](https://github.com/jwsallesbr/passbolt-setup-manager) | Instalação e configuração automatizada do Passbolt (gerenciador de senhas open source) via Docker ou pacotes, com suporte a múltiplas distribuições e configuração interativa e segura. | ![Debian](https://img.shields.io/badge/-Debian-A81D33?logo=debian) ![Ubuntu](https://img.shields.io/badge/-Ubuntu-E95420?logo=ubuntu) ![Rocky](https://img.shields.io/badge/-Rocky-10B981?logo=rockylinux) ![AlmaLinux](https://img.shields.io/badge/-AlmaLinux-0078D6?logo=almalinux) ![openSUSE](https://img.shields.io/badge/-openSUSE-73BA25?logo=opensuse) |
 | [![Cockpit](https://img.shields.io/badge/Cockpit_Setup_Manager-0066CC?style=for-the-badge&logo=cockpit&logoColor=white)](https://github.com/jwsallesbr/cockpit-setup-manager) | Foco em containers (Podman), máquinas virtuais e orquestração | ![Debian](https://img.shields.io/badge/-Debian-A81D33?logo=debian) ![Ubuntu](https://img.shields.io/badge/-Ubuntu-E95420?logo=ubuntu) ![CentOS](https://img.shields.io/badge/-CentOS-262577?logo=centos) ![Rocky](https://img.shields.io/badge/-Rocky-10B981?logo=rockylinux) ![Fedora](https://img.shields.io/badge/-Fedora-294172?logo=fedora) |
 | [![Webmin](https://img.shields.io/badge/Webmin_Setup_Manager-7DA0D0?style=for-the-badge&logo=webmin&logoColor=white)](https://github.com/jwsallesbr/webmin-setup-manager) | Foco em configuração detalhada de serviços (Apache, BIND, Postfix etc.) | ![Debian](https://img.shields.io/badge/-Debian-A81D33?logo=debian) ![Ubuntu](https://img.shields.io/badge/-Ubuntu-E95420?logo=ubuntu) ![CentOS](https://img.shields.io/badge/-CentOS-262577?logo=centos) ![Rocky](https://img.shields.io/badge/-Rocky-10B981?logo=rockylinux) ![Fedora](https://img.shields.io/badge/-Fedora-294172?logo=fedora) |
 
 </div>
 
 **Principais recursos:**
-- ⚡ Instalação/remoção automatizada
-- 🔄 Configuração pós-instalação
-- 🧹 Limpeza de arquivos residuais
-- 🌐 URL de acesso gerado automaticamente
+
+**🔐 Passbolt Setup Manager**
+- Instalação automatizada do Passbolt via Docker ou pacotes oficiais
+- Detecção automática da distribuição Linux
+- Configuração interativa e segura (prompts para variáveis essenciais, validação de dados)
+- Instalação automática de dependências
+- Recomendações de segurança (SSL, 2FA, backup de chave privada)
+- Geração de logs e feedback detalhado durante o processo
+- Limpeza de arquivos residuais
+- URL de acesso gerado automaticamente
+
+**🛠️ Cockpit Setup Manager**
+- Instalação/remoção automatizada do Cockpit
+- Foco em containers (Podman), máquinas virtuais e orquestração
+- Configuração pós-instalação
+- Limpeza de arquivos residuais
+- URL de acesso gerado automaticamente
+
+**🛠️ Webmin Setup Manager**
+- Instalação/remoção automatizada do Webmin
+- Foco em configuração detalhada de serviços (Apache, BIND, Postfix etc.)
+- Configuração pós-instalação
+- Limpeza de arquivos residuais
+- URL de acesso gerado automaticamente
 
 ---
 
