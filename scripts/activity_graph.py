@@ -48,6 +48,17 @@ def fetch(user, token):
     return days[-DAYS:]
 
 
+def merge_commits(user, token, days):
+    """Completa o calendário com a contagem direta de commits (vê os privados
+    mesmo com token fine-grained). Em cada dia fica o maior dos dois valores."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import commit_history
+    commits = commit_history.commit_days(user, token)
+    for d in days:
+        d["contributionCount"] = max(d["contributionCount"], commits.get(d["date"], 0))
+    return days
+
+
 def render(user, days):
     counts = [d["contributionCount"] for d in days]
     top = max(max(counts), 4)
@@ -101,7 +112,7 @@ def main():
         raise SystemExit("uso: activity_graph.py saida.svg")
     user = os.environ.get("GH_USER", "jwsallesbr")
     token = os.environ["GH_TOKEN"]
-    svg = render(user, fetch(user, token))
+    svg = render(user, merge_commits(user, token, fetch(user, token)))
     os.makedirs(os.path.dirname(sys.argv[1]) or ".", exist_ok=True)
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         f.write(svg)

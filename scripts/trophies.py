@@ -75,9 +75,14 @@ def fetch(user, token):
     created = datetime.fromisoformat(u["createdAt"].replace("Z", "+00:00"))
     years = (datetime.now(timezone.utc) - created).days / 365.25
     cc = u["contributionsCollection"]
+    graphql_commits = cc["totalCommitContributions"] + cc["restrictedContributionsCount"]
+    # Contagem direta por repositório: inclui privados mesmo com token fine-grained.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import commit_history
+    rest_commits = sum(commit_history.commit_days(user, token).values())
     return {
         "Stars": sum(n["stargazerCount"] for n in u["repositories"]["nodes"]),
-        "Commits": cc["totalCommitContributions"] + cc["restrictedContributionsCount"],
+        "Commits": max(graphql_commits, rest_commits),
         "Followers": u["followers"]["totalCount"],
         "Repositories": u["repositories"]["totalCount"],
         "PullRequests": u["pullRequests"]["totalCount"],
