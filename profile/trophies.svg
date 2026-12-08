@@ -3,22 +3,22 @@
 <circle cx="55.0" cy="36" r="22" fill="#8B949E" fill-opacity="0.15" stroke="#8B949E" stroke-width="2"/>
 <text x="55.0" y="43" fill="#8B949E" font-family="Segoe UI,Ubuntu,sans-serif" font-size="20" font-weight="700" text-anchor="middle">C</text>
 <text x="55.0" y="78" fill="#C9D1D9" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" font-weight="600" text-anchor="middle">Stars</text>
-<text x="55.0" y="96" fill="#8B949E" font-family="Segoe UI,Ubuntu,sans-serif" font-size="11" text-anchor="middle">5</text>
+<text x="55.0" y="96" fill="#8B949E" font-family="Segoe UI,Ubuntu,sans-serif" font-size="11" text-anchor="middle">8</text>
 <rect x="120.5" y="0.5" width="109" height="109" rx="8" fill="#0D1117" stroke="#21262D"/>
-<circle cx="175.0" cy="36" r="22" fill="#8B949E" fill-opacity="0.15" stroke="#8B949E" stroke-width="2"/>
-<text x="175.0" y="43" fill="#8B949E" font-family="Segoe UI,Ubuntu,sans-serif" font-size="20" font-weight="700" text-anchor="middle">C</text>
+<circle cx="175.0" cy="36" r="22" fill="#58A6FF" fill-opacity="0.15" stroke="#58A6FF" stroke-width="2"/>
+<text x="175.0" y="43" fill="#58A6FF" font-family="Segoe UI,Ubuntu,sans-serif" font-size="20" font-weight="700" text-anchor="middle">B</text>
 <text x="175.0" y="78" fill="#C9D1D9" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" font-weight="600" text-anchor="middle">Commits</text>
-<text x="175.0" y="96" fill="#8B949E" font-family="Segoe UI,Ubuntu,sans-serif" font-size="11" text-anchor="middle">3</text>
+<text x="175.0" y="96" fill="#8B949E" font-family="Segoe UI,Ubuntu,sans-serif" font-size="11" text-anchor="middle">61</text>
 <rect x="240.5" y="0.5" width="109" height="109" rx="8" fill="#0D1117" stroke="#21262D"/>
 <circle cx="295.0" cy="36" r="22" fill="#484F58" fill-opacity="0.15" stroke="#484F58" stroke-width="2"/>
 <text x="295.0" y="43" fill="#484F58" font-family="Segoe UI,Ubuntu,sans-serif" font-size="20" font-weight="700" text-anchor="middle">?</text>
 <text x="295.0" y="78" fill="#C9D1D9" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" font-weight="600" text-anchor="middle">Followers</text>
 <text x="295.0" y="96" fill="#8B949E" font-family="Segoe UI,Ubuntu,sans-serif" font-size="11" text-anchor="middle">0</text>
 <rect x="360.5" y="0.5" width="109" height="109" rx="8" fill="#0D1117" stroke="#21262D"/>
-<circle cx="415.0" cy="36" r="22" fill="#8B949E" fill-opacity="0.15" stroke="#8B949E" stroke-width="2"/>
-<text x="415.0" y="43" fill="#8B949E" font-family="Segoe UI,Ubuntu,sans-serif" font-size="20" font-weight="700" text-anchor="middle">C</text>
+<circle cx="415.0" cy="36" r="22" fill="#2AA889" fill-opacity="0.15" stroke="#2AA889" stroke-width="2"/>
+<text x="415.0" y="43" fill="#2AA889" font-family="Segoe UI,Ubuntu,sans-serif" font-size="20" font-weight="700" text-anchor="middle">A</text>
 <text x="415.0" y="78" fill="#C9D1D9" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" font-weight="600" text-anchor="middle">Repositórios</text>
-<text x="415.0" y="96" fill="#8B949E" font-family="Segoe UI,Ubuntu,sans-serif" font-size="11" text-anchor="middle">5</text>
+<text x="415.0" y="96" fill="#8B949E" font-family="Segoe UI,Ubuntu,sans-serif" font-size="11" text-anchor="middle">29</text>
 <rect x="480.5" y="0.5" width="109" height="109" rx="8" fill="#0D1117" stroke="#21262D"/>
 <circle cx="535.0" cy="36" r="22" fill="#484F58" fill-opacity="0.15" stroke="#484F58" stroke-width="2"/>
 <text x="535.0" y="43" fill="#484F58" font-family="Segoe UI,Ubuntu,sans-serif" font-size="20" font-weight="700" text-anchor="middle">?</text>
