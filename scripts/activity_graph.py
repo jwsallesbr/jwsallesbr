@@ -106,6 +106,11 @@ def main():
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         f.write(svg)
 
+    # Troféus: gerados na mesma execução, na mesma pasta do gráfico.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import trophies
+    trophies.write(user, token, os.path.join(os.path.dirname(sys.argv[1]) or ".", "trophies.svg"))
+
 
 if __name__ == "__main__":
     main()
