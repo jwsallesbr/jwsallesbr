@@ -5,9 +5,9 @@
 </div>
 
 <div align="center">
-    <img height="165em" src="https://github-readme-stats.vercel.app/api?username=jwsallesbr&show_icons=true&theme=dark&include_all_commits=true&count_private=true&hide_border=true" alt="GitHub Stats"/>
-    <img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jwsallesbr&layout=compact&langs_count=7&theme=dark&hide_border=true&bg_color=0D1117&title_color=2AA889&text_color=FFFFFF" alt="Top Languages"/>
-    <img height="300em" src="https://github-readme-activity-graph.vercel.app/graph?username=jwsallesbr&theme=github-dark&hide_border=true&bg_color=0D1117&color=2AA889&line=2AA889&point=FFFFFF&area=true" alt="GitHub Activity Graph"/>
+    <img height="165" src="./profile/stats.svg" alt="GitHub Stats"/>
+    <img height="165" src="./profile/top-langs.svg" alt="Top Languages"/>
+    <img src="./profile/activity-graph.svg" alt="GitHub Activity Graph"/>
 </div>
 
 ## 🚀 Profissional de Tecnologia, apaixonado por:
