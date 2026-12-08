@@ -133,12 +133,3 @@
   <div align="center">
     <img src="./profile/trophies.svg" alt="GitHub Trophies"/>
   </div>
-
----
-<div align="center">
-  <!-- Badges de Redes Sociais -->
-  <a href="https://www.linkedin.com/in/vagner-sales-br" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://twitter.com/wagnersalles_" target="_blank"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X (Twitter)"/></a>
-  <!-- Contador de Visitas -->
-  <a href="https://github.com/jwsallesbr"><img src="https://komarev.com/ghpvc/?username=jwsallesbr&label=👁️%20Profile%20Views&color=2AA889&style=for-the-badge&logo=github&logoColor=white" alt="Profile views"/></a>
-</div>
