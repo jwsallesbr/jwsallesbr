@@ -28,13 +28,11 @@ query($login: String!) {
 
 RANKS = ["SSS", "SS", "S", "AAA", "AA", "A", "B", "C"]
 # Limites mínimos para cada rank, na ordem de RANKS.
+# Só as categorias listadas aqui viram troféus (Seguidores, PRs e Issues foram removidos).
 THRESHOLDS = {
     "Stars": [2000, 700, 200, 100, 50, 30, 10, 1],
     "Commits": [4000, 2000, 1000, 500, 200, 100, 10, 1],
-    "Followers": [1000, 400, 200, 100, 50, 20, 10, 1],
     "Repositories": [50, 45, 40, 35, 30, 20, 10, 1],
-    "PullRequests": [1000, 500, 200, 100, 50, 20, 10, 1],
-    "Issues": [1000, 500, 200, 100, 50, 20, 10, 1],
     "Experience": [20, 15, 10, 7, 5, 3, 1, 0.1],
 }
 LABELS = {
