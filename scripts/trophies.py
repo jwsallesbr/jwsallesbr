@@ -38,12 +38,28 @@ THRESHOLDS = {
     "Experience": [20, 15, 10, 7, 5, 3, 1, 0.1],
 }
 LABELS = {
-    "Stars": "Stars", "Commits": "Commits", "Followers": "Followers",
+    "Stars": "Stars", "Commits": "Commits", "Followers": "Seguidores",
     "Repositories": "Repositórios", "PullRequests": "Pull Requests",
     "Issues": "Issues", "Experience": "Experiência",
 }
-BG, BORDER, TEXT, MUTED = "#0D1117", "#21262D", "#C9D1D9", "#8B949E"
-RANK_COLORS = {"S": "#FFD700", "A": "#2AA889", "B": "#58A6FF", "C": "#8B949E", "?": "#484F58"}
+# Ícones 16x16 (traços simples, desenhados em volta de 0,0).
+ICONS = {
+    "Stars": '<path d="M0,-7 L2.1,-2.3 L7,-1.9 L3.3,1.5 L4.3,6.5 L0,3.9 L-4.3,6.5 L-3.3,1.5 L-7,-1.9 L-2.1,-2.3 Z"/>',
+    "Commits": '<circle r="3"/><line x1="-8" y1="0" x2="-3" y2="0"/><line x1="3" y1="0" x2="8" y2="0"/>',
+    "Followers": '<circle cx="0" cy="-3" r="3"/><path d="M-6,7 C-6,1 6,1 6,7"/>',
+    "Repositories": '<path d="M-5,-7 H5 V7 H-3 A2,2 0 0 1 -5,5 Z"/><line x1="-5" y1="4" x2="5" y2="4"/>',
+    "PullRequests": '<circle cx="-4" cy="-5" r="2"/><circle cx="-4" cy="5" r="2"/><circle cx="4" cy="5" r="2"/><line x1="-4" y1="-3" x2="-4" y2="3"/><path d="M4,3 V-3 H0"/>',
+    "Issues": '<circle r="6.5"/><circle r="1.2"/>',
+    "Experience": '<circle r="6.5"/><path d="M0,-4 V0 L3,2"/>',
+}
+TIERS = {  # cor principal, cor clara do gradiente
+    "S": ("#F2C94C", "#FFE8A3"),
+    "A": ("#2AA889", "#7EE0C3"),
+    "B": ("#58A6FF", "#A5CDFF"),
+    "C": ("#8B949E", "#C9D1D9"),
+    "?": ("#30363D", "#484F58"),
+}
+BG, CARD, BORDER, TEXT, MUTED = "#0D1117", "#161B22", "#21262D", "#E6EDF3", "#8B949E"
 
 
 def fetch(user, token):
@@ -73,46 +89,97 @@ def fetch(user, token):
 
 
 def rank_of(key, value):
-    for rank, minimum in zip(RANKS, THRESHOLDS[key]):
+    for idx, (rank, minimum) in enumerate(zip(RANKS, THRESHOLDS[key])):
         if value >= minimum:
-            return rank
-    return "?"
+            return rank, idx
+    return "?", len(RANKS)
+
+
+def progress(key, value, idx):
+    """Fração do caminho até o próximo rank (1.0 no topo)."""
+    t = THRESHOLDS[key]
+    if idx == 0:
+        return 1.0
+    lo = t[idx] if idx < len(t) else 0
+    hi = t[idx - 1]
+    return max(0.0, min(1.0, (value - lo) / (hi - lo))) if hi > lo else 1.0
 
 
 def fmt(key, value):
     if key == "Experience":
-        return f"{value:.1f} anos"
-    return f"{value / 1000:.1f}k" if value >= 1000 else str(int(value))
+        return f"{value:.1f} anos".replace(".", ",")
+    return f"{value / 1000:.1f}k".replace(".", ",") if value >= 1000 else str(int(value))
+
+
+def trophy(cx, color, light, gid, locked):
+    """Taça desenhada em volta de (cx, 0)."""
+    fill = f"url(#{gid})"
+    op = ' opacity="0.55"' if locked else ""
+    return (
+        f'<g transform="translate({cx},0)"{op}>'
+        f'<path d="M-17,-22 H17 V-8 A17,17 0 0 1 -17,-8 Z" fill="{fill}"/>'  # copa
+        f'<path d="M-17,-18 H-24 V-12 A9,9 0 0 0 -15,-3" fill="none" stroke="{color}" stroke-width="3"/>'
+        f'<path d="M17,-18 H24 V-12 A9,9 0 0 1 15,-3" fill="none" stroke="{color}" stroke-width="3"/>'
+        f'<rect x="-3" y="8" width="6" height="7" fill="{color}"/>'  # haste
+        f'<rect x="-12" y="15" width="24" height="5" rx="1.5" fill="{color}"/>'  # base
+        f'<path d="M-11,-19 H-6 V-9 A9,9 0 0 1 -11,-12 Z" fill="#FFFFFF" fill-opacity="0.25"/>'  # brilho
+        "</g>"
+    )
 
 
 def render(stats):
-    cw, ch, gap = 110, 110, 10
+    cw, ch, gap = 112, 150, 10
     keys = list(THRESHOLDS)
     w = len(keys) * cw + (len(keys) - 1) * gap
     font = 'font-family="Segoe UI,Ubuntu,sans-serif"'
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{ch}" '
-           f'viewBox="0 0 {w} {ch}">']
+    defs, body = [], []
     for i, key in enumerate(keys):
+        value = stats[key]
+        rank, idx = rank_of(key, value)
+        color, light = TIERS[rank[0]]
+        locked = rank == "?"
         x = i * (cw + gap)
-        rank = rank_of(key, stats[key])
-        color = RANK_COLORS[rank[0]]
         cx = x + cw / 2
-        out += [
-            f'<rect x="{x + 0.5}" y="0.5" width="{cw - 1}" height="{ch - 1}" rx="8" '
-            f'fill="{BG}" stroke="{BORDER}"/>',
-            # medalha
-            f'<circle cx="{cx}" cy="36" r="22" fill="{color}" fill-opacity="0.15" '
-            f'stroke="{color}" stroke-width="2"/>',
-            f'<text x="{cx}" y="{43 if len(rank) < 3 else 41}" fill="{color}" {font} '
-            f'font-size="{20 if len(rank) < 3 else 15}" font-weight="700" '
-            f'text-anchor="middle">{rank}</text>',
-            f'<text x="{cx}" y="78" fill="{TEXT}" {font} font-size="12" font-weight="600" '
-            f'text-anchor="middle">{escape(LABELS[key])}</text>',
-            f'<text x="{cx}" y="96" fill="{MUTED}" {font} font-size="11" '
-            f'text-anchor="middle">{escape(fmt(key, stats[key]))}</text>',
-        ]
-    out.append("</svg>")
-    return "\n".join(out)
+        gid = f"g{i}"
+        defs.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
+                    f'<stop offset="0" stop-color="{light}"/><stop offset="1" stop-color="{color}"/>'
+                    f'</linearGradient>')
+        top = idx <= 2  # SSS, SS, S ganham brilho extra
+        body.append(f'<rect x="{x + 0.5}" y="0.5" width="{cw - 1}" height="{ch - 1}" rx="10" '
+                    f'fill="{CARD}" stroke="{color if top else BORDER}"'
+                    f'{" stroke-opacity=\"0.8\"" if top else ""}/>')
+        # faixa de cor no topo
+        body.append(f'<rect x="{x + 10}" y="0.5" width="{cw - 20}" height="3" rx="1.5" '
+                    f'fill="{color}" opacity="{0.25 if locked else 0.9}"/>')
+        body.append(f'<g transform="translate(0,44)">{trophy(cx, color, light, gid, locked)}</g>')
+        label = "—" if locked else rank
+        body.append(f'<text x="{cx}" y="44" fill="{BG if not locked else MUTED}" {font} '
+                    f'font-size="{13 if len(label) < 3 else 10}" font-weight="800" '
+                    f'text-anchor="middle">{label}</text>')
+        # ícone + título, centralizados juntos
+        tw = len(LABELS[key]) * 6.9
+        gx = cx - (14 + 5 + tw) / 2
+        body.append(f'<g transform="translate({gx + 7:.1f},85)" fill="none" stroke="{MUTED}" '
+                    f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+                    f'<g transform="scale(0.85)">{ICONS[key]}</g></g>')
+        body.append(f'<text x="{gx + 19:.1f}" y="89" fill="{TEXT}" {font} font-size="12" '
+                    f'font-weight="600">{escape(LABELS[key])}</text>')
+        body.append(f'<text x="{cx}" y="110" fill="{TEXT if not locked else MUTED}" {font} '
+                    f'font-size="16" font-weight="700" text-anchor="middle">'
+                    f'{escape(fmt(key, value))}</text>')
+        # barra de progresso até o próximo rank
+        bw = cw - 28
+        pw = bw * progress(key, value, idx)
+        body.append(f'<rect x="{x + 14}" y="124" width="{bw}" height="5" rx="2.5" fill="{BORDER}"/>')
+        if pw > 0:
+            body.append(f'<rect x="{x + 14}" y="124" width="{pw:.1f}" height="5" rx="2.5" '
+                        f'fill="url(#{gid})"/>')
+        nxt = "máximo" if idx == 0 else f"próx.: {RANKS[idx - 1]}"
+        body.append(f'<text x="{cx}" y="142" fill="{MUTED}" {font} font-size="9.5" '
+                    f'text-anchor="middle">{nxt}</text>')
+    return "\n".join(
+        [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{ch}" viewBox="0 0 {w} {ch}">',
+         "<defs>" + "".join(defs) + "</defs>"] + body + ["</svg>"])
 
 
 def write(user, token, path):
